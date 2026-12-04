@@ -1,12 +1,13 @@
 # Enterprise API Automation
 
-An API automation framework built with **Playwright APIRequestContext** and **TypeScript**. It demonstrates reusable API clients, typed fixtures, CRUD coverage, JSON schema validation, and GitHub Actions CI.
+An API automation framework built with **Playwright APIRequestContext** and **TypeScript**, using the public Swagger Petstore sample API. It demonstrates reusable API clients, typed fixtures, CRUD coverage, JSON schema validation, and GitHub Actions CI.
 
 ## Technology
 
 - Playwright Test and APIRequestContext
 - TypeScript (strict mode)
 - Ajv for JSON schema validation
+- Swagger Petstore OpenAPI sample service
 - GitHub Actions CI (Node.js 20 and 22)
 - Playwright HTML and JSON reports
 
@@ -18,13 +19,13 @@ An API automation framework built with **Playwright APIRequestContext** and **Ty
 ├── src/
 │   ├── clients/
 │   │   ├── api-client.ts
-│   │   └── products.client.ts
+│   │   └── pets.client.ts
 │   ├── config/env.ts
 │   └── utils/schema-validator.ts
 ├── tests/
 │   ├── api/
-│   │   ├── products.get.spec.ts
-│   │   └── products.write.spec.ts
+│   │   ├── pets.get.spec.ts
+│   │   └── pets.write.spec.ts
 │   └── fixtures/api.fixture.ts
 ├── .env.example
 ├── package.json
@@ -43,7 +44,7 @@ npm run typecheck
 npm run test:api
 ```
 
-The default base URL is [DummyJSON](https://dummyjson.com), a public demo API. Override it with `API_BASE_URL` in `.env`. Set `API_TOKEN` for bearer-token APIs. Never commit real credentials.
+The default base URL is `https://petstore.swagger.io/v2`. Override it with `API_BASE_URL` in `.env`. Never commit real credentials.
 
 ## Available commands
 
@@ -57,14 +58,16 @@ The default base URL is [DummyJSON](https://dummyjson.com), a public demo API. O
 
 ## Current coverage
 
-- Product collection, detail, and search endpoints
-- Positive and not-found response handling
-- Create, update, and delete request examples
-- JSON schema validation for product responses
+- Find pets by status
+- Retrieve pet details and validate the response schema
+- Handle unknown pet IDs
+- Create, update, and delete a test pet
 - Reusable API client and fixture layers
 - CI execution on Node.js 20 and 22
 
-> **Test environment note:** DummyJSON simulates write operations; created, updated, and deleted resources are not persisted. These tests validate the API response contract, not durable database state.
+## Test environment considerations
+
+Swagger Petstore is a shared public demo service, not an isolated test environment. Write operations modify shared sample data and may be affected by concurrent users or service resets. The write suite uses a dedicated high numeric pet ID; avoid running multiple copies of the write suite concurrently against the same service. These tests are portfolio demonstrations, not production-data tests.
 
 ## Reporting
 
@@ -74,11 +77,11 @@ Playwright generates an HTML report in `playwright-report/` and a machine-readab
 
 - Keep secrets in GitHub Actions secrets or local environment variables.
 - Do not commit `.env` files, access tokens, or customer data.
-- Use test accounts and non-production environments.
+- Use isolated test accounts and non-production environments for real client projects.
 
 ## Roadmap
 
-- Authentication strategies (bearer token, API key, OAuth 2.0)
+- Authentication strategies (API key, bearer token, OAuth 2.0)
 - Negative and boundary-value test data
 - Schema versioning and reusable contract schemas
 - Request/response logging with sensitive-field masking
