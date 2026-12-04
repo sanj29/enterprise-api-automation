@@ -1,12 +1,24 @@
 import { test, expect } from "../fixtures/api.fixture";
 import { validateSchema, productSchema } from "../../src/utils/schema-validator";
 
+type Product = {
+  id: number;
+  title: string;
+  price: number;
+};
+
+type ProductListResponse = {
+  total: number;
+  products: Product[];
+  limit: number;
+};
+
 test.describe("Products API - read operations", () => {
   test("GET /products returns a paginated product collection", async ({ products }) => {
     const response = await products.list(5);
     expect(response.status()).toBe(200);
 
-    const body = await response.json();
+    const body = (await response.json()) as ProductListResponse;
     expect(body.total).toBeGreaterThan(0);
     expect(body.products).toHaveLength(5);
     expect(body.limit).toBe(5);
@@ -18,8 +30,8 @@ test.describe("Products API - read operations", () => {
     const response = await products.getById(1);
     expect(response.status()).toBe(200);
 
-    const product = await response.json();
-    validateSchema(productSchema, product);
+    const product: unknown = await response.json();
+    validateSchema<Product>(productSchema, product);
     expect(product.id).toBe(1);
   });
 
@@ -27,7 +39,7 @@ test.describe("Products API - read operations", () => {
     const response = await products.search("phone");
     expect(response.status()).toBe(200);
 
-    const body = await response.json();
+    const body = (await response.json()) as ProductListResponse;
     expect(body.products.length).toBeGreaterThan(0);
     expect(body.products[0].title.toLowerCase()).toContain("phone");
   });
