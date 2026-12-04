@@ -1,4 +1,4 @@
-import Ajv, { JSONSchemaType } from "ajv";
+import Ajv from "ajv";
 
 const ajv = new Ajv({ allErrors: true, strict: false });
 
@@ -10,13 +10,14 @@ export function validateSchema<T>(schema: object, payload: unknown): asserts pay
   }
 }
 
-export const productSchema = {
+export const petSchema = {
   type: "object",
-  required: ["id", "title", "price"],
+  required: ["id", "name", "photoUrls"],
   properties: {
     id: { type: "integer" },
-    title: { type: "string", minLength: 1 },
-    price: { type: "number", minimum: 0 }
+    name: { type: "string", minLength: 1 },
+    photoUrls: { type: "array", items: { type: "string" } },
+    status: { type: "string", enum: ["available", "pending", "sold"] }
   },
   additionalProperties: true
 } as const;
