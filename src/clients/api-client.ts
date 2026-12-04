@@ -7,10 +7,11 @@ import {
 export class ApiClient {
   constructor(private readonly request: APIRequestContext) {}
 
-  // Keep requests relative to the configured API base path (for example /v2).
-  // A leading slash would reset the URL path and silently drop that prefix.
+  // Preserve the configured API prefix (for example /v2). A leading slash
+  // would otherwise reset URL resolution to the host root.
   private normalizePath(path: string): string {
-    return path.replace(/^\\/+/, "");
+    while (path.startsWith("/")) path = path.slice(1);
+    return path;
   }
 
   get(path: string, params?: Record<string, string | number | boolean>) {

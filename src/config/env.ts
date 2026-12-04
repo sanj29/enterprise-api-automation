@@ -1,7 +1,11 @@
 import "dotenv/config";
 
+const configuredBaseUrl = process.env.API_BASE_URL ?? "https://petstore.swagger.io/v2";
+
 export const env = {
-  baseUrl: (process.env.API_BASE_URL ?? "https://petstore.swagger.io/v2").replace(/\\/+$/, ""),
+  baseUrl: configuredBaseUrl.endsWith("/")
+    ? configuredBaseUrl.slice(0, -1)
+    : configuredBaseUrl,
   apiToken: process.env.API_TOKEN ?? "",
   timeout: Number(process.env.API_TIMEOUT ?? 30_000)
 };
