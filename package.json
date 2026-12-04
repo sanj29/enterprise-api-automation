@@ -1,0 +1,22 @@
+{
+  "name": "enterprise-api-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API automation framework built with Playwright and TypeScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "ci:validate": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.15.30",
+    "ajv": "^8.17.1",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.9.3"
+  }
+}
