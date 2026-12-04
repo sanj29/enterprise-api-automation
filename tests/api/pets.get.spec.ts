@@ -31,10 +31,6 @@ test.describe("Swagger Petstore API - read operations", () => {
 
   test("GET /pet/:petId returns 404 for an unknown pet", async ({ pets }) => {
     const response = await pets.getById(999999999);
-    expect([404, 200]).toContain(response.status());
-    if (response.status() === 200) {
-      const body = await response.json();
-      expect(body.message).toBe("Pet not found");
-    }
+    expect(response.status()).toBe(404);
   });
 });

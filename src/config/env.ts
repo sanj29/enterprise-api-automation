@@ -1,5 +1,5 @@
 export const env = {
-  baseUrl: process.env.API_BASE_URL ?? "https://dummyjson.com",
+  baseUrl: process.env.API_BASE_URL ?? "https://petstore.swagger.io/v2",
   apiToken: process.env.API_TOKEN ?? "",
   timeout: Number(process.env.API_TIMEOUT ?? 30_000)
 };

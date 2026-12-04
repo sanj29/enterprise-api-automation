@@ -1,5 +1,6 @@
 import { defineConfig } from "@playwright/test";
 import dotenv from "dotenv";
+import { env } from "./src/config/env";
 
 dotenv.config();
 
@@ -9,7 +10,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-  timeout: 30_000,
+  timeout: env.timeout,
   expect: { timeout: 10_000 },
   reporter: [
     ["list"],
@@ -17,12 +18,10 @@ export default defineConfig({
     ["json", { outputFile: "test-results/results.json" }]
   ],
   use: {
-    baseURL: process.env.API_BASE_URL ?? "https://petstore.swagger.io/v2",
+    baseURL: env.baseUrl,
     extraHTTPHeaders: {
       Accept: "application/json",
-      ...(process.env.API_TOKEN
-        ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
-        : {})
+      ...(env.apiToken ? { Authorization: `Bearer ${env.apiToken}` } : {})
     },
     ignoreHTTPSErrors: false,
     trace: "retain-on-failure"
