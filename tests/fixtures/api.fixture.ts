@@ -10,10 +10,8 @@ type ApiFixtures = {
 
 export const test = base.extend<ApiFixtures>({
   api: async ({}, use) => {
-    // Create the API context explicitly so every client uses the configured
-    // service URL and timeout, independent of Playwright's built-in fixture.
     const context = await playwrightRequest.newContext({
-      baseURL: env.baseUrl,
+      baseURL: `${env.baseUrl}/`,
       timeout: env.timeout,
       extraHTTPHeaders: {
         Accept: "application/json",

@@ -1,8 +1,7 @@
 import { defineConfig } from "@playwright/test";
-import dotenv from "dotenv";
 import { env } from "./src/config/env";
 
-dotenv.config();
+const baseURL = `${env.baseUrl}/`;
 
 export default defineConfig({
   testDir: "./tests",
@@ -18,7 +17,7 @@ export default defineConfig({
     ["json", { outputFile: "test-results/results.json" }]
   ],
   use: {
-    baseURL: env.baseUrl,
+    baseURL,
     extraHTTPHeaders: {
       Accept: "application/json",
       ...(env.apiToken ? { Authorization: `Bearer ${env.apiToken}` } : {})

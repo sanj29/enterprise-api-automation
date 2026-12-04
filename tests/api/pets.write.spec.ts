@@ -2,38 +2,42 @@ import { test, expect } from "../fixtures/api.fixture";
 
 const testPetId = 987654321;
 
-test.describe("Swagger Petstore API - write operations", () => {
-  test("POST /pet creates a pet representation", async ({ pets }) => {
-    const response = await pets.create({
+test.describe("Swagger Petstore API - pet lifecycle", () => {
+  test("creates, reads, updates and deletes a pet", async ({ pets }) => {
+    const createResponse = await pets.create({
       id: testPetId,
       name: "Playwright API Test Pet",
       photoUrls: [],
       status: "available"
     });
 
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.id).toBe(testPetId);
-    expect(body.name).toBe("Playwright API Test Pet");
-  });
+    expect(createResponse.status()).toBe(200);
+    const created = await createResponse.json();
+    expect(created.id).toBe(testPetId);
+    expect(created.name).toBe("Playwright API Test Pet");
 
-  test("PUT /pet updates a pet representation", async ({ pets }) => {
-    const response = await pets.update({
+    const readResponse = await pets.getById(testPetId);
+    expect(readResponse.status()).toBe(200);
+    const readPet = await readResponse.json();
+    expect(readPet.id).toBe(testPetId);
+
+    const updateResponse = await pets.update({
       id: testPetId,
       name: "Updated Playwright API Test Pet",
       photoUrls: [],
       status: "sold"
     });
 
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.id).toBe(testPetId);
-    expect(body.name).toBe("Updated Playwright API Test Pet");
-    expect(body.status).toBe("sold");
-  });
+    expect(updateResponse.status()).toBe(200);
+    const updated = await updateResponse.json();
+    expect(updated.id).toBe(testPetId);
+    expect(updated.name).toBe("Updated Playwright API Test Pet");
+    expect(updated.status).toBe("sold");
 
-  test("DELETE /pet/:petId removes the test pet", async ({ pets }) => {
-    const response = await pets.remove(testPetId);
-    expect(response.status()).toBe(200);
+    const deleteResponse = await pets.remove(testPetId);
+    expect(deleteResponse.status()).toBe(200);
+
+    const verifyDeletedResponse = await pets.getById(testPetId);
+    expect(verifyDeletedResponse.status()).toBe(404);
   });
 });
