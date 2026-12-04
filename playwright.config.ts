@@ -17,7 +17,7 @@ export default defineConfig({
     ["json", { outputFile: "test-results/results.json" }]
   ],
   use: {
-    baseURL: process.env.API_BASE_URL ?? "https://dummyjson.com",
+    baseURL: process.env.API_BASE_URL ?? "https://petstore.swagger.io/v2",
     extraHTTPHeaders: {
       Accept: "application/json",
       ...(process.env.API_TOKEN
