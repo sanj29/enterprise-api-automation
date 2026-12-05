@@ -143,3 +143,38 @@ Use isolated, non-production environments for client work. Keep credentials in l
 ## License
 
 A license has not yet been selected. All rights and reuse terms should be clarified before external redistribution or commercial use.
+
+
+
+## Sample execution report
+
+The Playwright HTML report provides a searchable, filterable view of API test execution. Results are grouped by specification and show endpoint-oriented scenario descriptions, source file and line, execution duration, and pass/fail status.
+
+The supplied API HTML report capture shows **4 tests passed, 0 failed, 0 flaky, and 0 skipped**, covering:
+- `GET /pet/findByStatus` — returns pets for an allowed status.
+- `GET /pet/:petId` — returns a created pet matching the contract.
+- `GET /pet/:petId` — returns 404 for an unknown pet.
+- Pet lifecycle — creates, reads, updates, and deletes a pet.
+
+The captured report shows a total execution time of approximately **1.8 seconds**. The Node.js 20 CI summary separately recorded 4/4 passed in 1.82 seconds.
+
+[Open the API workflow run and its report artifacts](https://github.com/sanj29/enterprise-api-automation/actions/runs/47409684183) · [Browse workflow history](https://github.com/sanj29/enterprise-api-automation/actions/workflows/api-tests.yml)
+
+To inspect the interactive report, download the `api-playwright-report-node-<version>` artifact from the workflow run and open `playwright-report/index.html` locally.
+
+## CI evidence snapshot — API tests (Node.js 20)
+
+The supplied GitHub Actions job-summary capture records a successful API test execution:
+
+| Metric | Result |
+|---|---:|
+| Overall status | **PASSED** |
+| Total tests | 4 |
+| Passed | 4 |
+| Failed | 0 |
+| Flaky | 0 |
+| Skipped | 0 |
+| Duration | 1.82s |
+| Node.js | v20.20.2 |
+
+[Open the source GitHub Actions run](https://github.com/sanj29/enterprise-api-automation/actions/runs/47409684183) · [Open workflow history](https://github.com/sanj29/enterprise-api-automation/actions/workflows/api-tests.yml)
