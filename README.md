@@ -143,3 +143,21 @@ Use isolated, non-production environments for client work. Keep credentials in l
 ## License
 
 A license has not yet been selected. All rights and reuse terms should be clarified before external redistribution or commercial use.
+
+
+## CI evidence snapshot — API tests (Node.js 20)
+
+The supplied GitHub Actions job-summary capture records a successful API test execution:
+
+| Metric | Result |
+|---|---:|
+| Overall status | **PASSED** |
+| Total tests | 4 |
+| Passed | 4 |
+| Failed | 0 |
+| Flaky | 0 |
+| Skipped | 0 |
+| Duration | 1.82s |
+| Node.js | v20.20.2 |
+
+[Open the source GitHub Actions run](https://github.com/sanj29/enterprise-api-automation/actions/runs/47409684183) · [Open workflow history](https://github.com/sanj29/enterprise-api-automation/actions/workflows/api-tests.yml)
